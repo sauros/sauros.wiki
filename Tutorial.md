@@ -4,7 +4,7 @@
 
 There are two variants of loops; one that has an explicit post condition, and another with no post condition.
 
-** Explicit post condition
+**Explicit post condition**
 ```
 
 [var i 0]
@@ -14,10 +14,9 @@ There are two variants of loops; one that has an explicit post condition, and an
 
 ```
 
-**No post condition
+**No post condition**
 
-The example here will run forever as i is not being increased at all, though it could occur in the body of the loop
-
+The example here will run forever as `i` is not being increased at all. 
 ```
 
 [var i 0]
