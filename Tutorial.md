@@ -25,6 +25,9 @@ Variables are defined by the `var` keyword as follows:
 
 ; An integer (signed 64-bit)
 [var answer 42]
+
+; A list containing [3 4 5]
+[var my_list [list 3 4 5]]
 ```
 
 Variables _can_ be modified via the `var` command, but they can also be updated via the `set` command. The difference being that `var` will create / overwrite the object no matter what as long as the definition is valid, however, `set` requires that the variable has already been defined.
@@ -38,6 +41,23 @@ The base arithmetic operations are subtraction, addition, division, multiplicati
 [var x [+ 1 [* 10 2]]]
 ```
 
+## Assertions
+
+Assertions are implemented to help with testing the development of Sauros, but they can be useful for ensuring conditions are met at run time. 
+They are defined with `assert`, a string label, and the condition. If the assertion fails an exception will be thrown with the label being indicated in the exception.
+
+```
+[assert "My assertion label" 1]
+```
+
+## Printing
+
+The built-in printing mechanism in sauros is primitive, but useful. Using `put` any number if items can be put on the screen via stdout. 
+
+```
+[put my_list 3 432.23 "Some thing"]
+```
+
 ## Comparison operators
 
 The following operators are implemented to compare integer/ double cells: `==`, `!=`, `<`, `>`, `<=`, `>=`, and for string comparisons `seq` and `sneq` can be used to determine if `strings equal` and `strings not equal` respectively.
@@ -49,6 +69,12 @@ Ifs take the form `IF <condition> <true_list> <false_list>` and `IF <condition> 
 ```
 [if [> 10 2] [1] [0]]  ; If with a true and false list defined
 [if [!= 4 3] [1]]      ; If with only a true list
+```
+
+To negate a condition `not` can be used:
+
+```
+[if [not 0] [1]]
 ```
 
 ## Loops
@@ -77,4 +103,26 @@ The example here will run forever as `i` is not being increased at all.
 
 ```
 
+## Lambdas
 
+A fancy function defined like a variable that takes in two lists after the `lambda` command. The first list being the parameters, the second being the lambda body.
+
+```
+[var add_two_integers [lambda [lhs rhs] [+ lhs rhs]]]
+```
+
+## Multi-list block
+
+A simple way to execute multiple lists is to use `block`. This allows us to make multi-step loops and lambdas. 
+
+## List operations
+
+`len` - Retrieve the length of a given list
+
+`front` - Retrieve the first item of a given list
+
+`back` - Retrieve the last item of a given list
+
+`pop` - Create a copy of a given list without its first item
+
+`push` - Create a copy of a given list with a new item appended (pushed) to the end 
