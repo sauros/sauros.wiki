@@ -141,3 +141,15 @@ A simple way to execute multiple lists is to use `block`. This allows us to make
 `pop` - Create a copy of a given list without its first item
 
 `push` - Create a copy of a given list with a new item appended (pushed) to the end 
+
+## Reflection
+
+A simple way to check the type of a given cell is with the commend `type`. This will return a string cell detailing the type. 
+
+```
+[var x 33]
+[type x]         ; integer
+[type 2.1828]    ; double
+```
+
+
