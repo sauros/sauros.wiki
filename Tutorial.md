@@ -32,6 +32,21 @@ Variables are defined by the `var` keyword as follows:
 
 Variables _can_ be modified via the `var` command, but they can also be updated via the `set` command. The difference being that `var` will create / overwrite the object no matter what as long as the definition is valid, however, `set` requires that the variable has already been defined.
 
+### Naming Conventions
+
+Variables can be made with most characters so some conventions have been made to help identify certain properties of a given variable. 
+
+`@` prefixed - Any command/ function that has been added directly by a host application (not built into language.)
+
+`::` joiner - Artificial scoping - A way to group variables together in a way thats not enforced by the interpreter.
+
+Example:
+```
+[var math::PI 3.14159]
+
+[var result [@my_added_function "Hello"]]
+```
+
 ## Arithmetic
 
 The base arithmetic operations are subtraction, addition, division, multiplication, and modulus. The symbols used to represent these are the standard symbols, but the use of them is what you'd expect out of LISP or any other list processing language.
