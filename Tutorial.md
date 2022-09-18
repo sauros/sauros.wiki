@@ -138,9 +138,11 @@ A simple way to execute multiple lists is to use `block`. This allows us to make
 
 `back` - Retrieve the last item of a given list
 
-`pop` - Create a copy of a given list without its first item
+`pop` - Remove an item from the end of a list
 
-`push` - Create a copy of a given list with a new item appended (pushed) to the end 
+`push` - Add an item to the end of a list
+
+`at` - Retrieve the cell at a given list's index, returns nil if index is out of range.
 
 ## Reflection
 
