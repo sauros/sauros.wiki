@@ -27,6 +27,30 @@ Variables are defined by the `var` keyword as follows:
 [var answer 42]
 ```
 
+Variables _can_ be modified via the `var` command, but they can also be updated via the `set` command. The difference being that `var` will create / overwrite the object no matter what as long as the definition is valid, however, `set` requires that the variable has already been defined.
+
+## Arithmetic
+
+The base arithmetic operations are subtraction, addition, division, multiplication, and modulus. The symbols used to represent these are the standard symbols, but the use of them is what you'd expect out of LISP or any other list processing language.
+
+```
+; Set x to 21
+[var x [+ 1 [* 10 2]]]
+```
+
+## Comparison operators
+
+The following operators are implemented to compare integer/ double cells: `==`, `!=`, `<`, `>`, `<=`, `>=`, and for string comparisons `seq` and `sneq` can be used to determine if `strings equal` and `strings not equal` respectively.
+
+## If statements
+
+Ifs take the form `IF <condition> <true_list> <false_list>` and `IF <condition> <true_list>`. If the condition is evaluated to true then the `true_list` will be executed, and if a the condition evaluates to false and a `false_list` is present, it will be executed.
+
+```
+[if [> 10 2] [1] [0]]  ; If with a true and false list defined
+[if [!= 4 3] [1]]      ; If with only a true list
+```
+
 ## Loops
 
 There are two variants of loops; one that has an explicit post condition, and another with no post condition.
