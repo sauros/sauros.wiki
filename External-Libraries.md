@@ -2,7 +2,7 @@ Sauros has the ability to bind to external shared libraries. This is to gain fun
 
 In `sauros/libs` there exists some libraries and an `install.py`, this script iterates over the libraries and builds/installs them to the system. For this process to work there needs to be a `SAUROS_HOME` environment variable defined as this is what libsauros looks for when executing the `use` command that will import an external library.
 
-## Creating a library.
+## Creating a library
 
 Creating a library can be done easily with the following steps:
 
