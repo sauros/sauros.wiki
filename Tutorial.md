@@ -11,6 +11,14 @@ All comments in Sauros start off with the `;` symbol.
 ; by the interpreter as they are for
 ; humans only
 ```
+## Imports
+
+Any valid `.sau` file can be imported via the `import` command as such:
+
+```
+[import "relative/path/to/some.sau"]
+[import "/absolute/path/to/some/other.sau"]
+```
 
 ## Variables
 
@@ -31,6 +39,17 @@ Variables are defined by the `var` keyword as follows:
 ```
 
 Variables _can_ be modified via the `var` command, but they can also be updated via the `set` command. The difference being that `var` will create / overwrite the object no matter what as long as the definition is valid, however, `set` requires that the variable has already been defined.
+
+### Reflection
+
+Basic type reflection can be done with the command `type` which will give back a string cell containing either `symbol`, `list`, `lambda`, `string`, `integer`, or `double` to indicate the type given.
+
+```
+> [var x -3.14]
+-3.14 
+> [type x]
+double 
+```
 
 ### Naming Conventions
 
@@ -67,11 +86,13 @@ They are defined with `assert`, a string label, and the condition. If the assert
 
 ## Printing
 
-The built-in printing mechanism in sauros is primitive, but useful. Using `put` any number if items can be put on the screen via stdout. 
+The built-in printing mechanism in sauros is primitive, but useful. Using `put` or `putln` any number of items can be put on the screen via stdout. 
 
 ```
 [put my_list 3 432.23 "Some thing"]
 ```
+
+
 
 ## Comparison operators
 
@@ -84,6 +105,12 @@ Ifs take the form `IF <condition> <true_list> <false_list>` and `IF <condition> 
 ```
 [if [> 10 2] [1] [0]]  ; If with a true and false list defined
 [if [!= 4 3] [1]]      ; If with only a true list
+
+
+> [var x -3.14]
+-3.14 
+> [if [seq "double" [type x]] [putln "its a double"] [putln "its not a double"]]
+its a double
 ```
 
 To negate a condition `not` can be used:
@@ -91,6 +118,8 @@ To negate a condition `not` can be used:
 ```
 [if [not 0] [1]]
 ```
+Along with not, there also exists `and` which checks to see if two conditionals are both true, `or` which checks if either of two conditionals are true, and `xor` which checks to see if one and only one of two given conditionals are true. 
+
 
 ## Loops
 
