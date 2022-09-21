@@ -21,7 +21,7 @@ Any valid `.sau` file can be imported via the `import` command as such:
 ```
 ## Using Libraries
 
-Importing external libraries [see here](https://github.com/bosley/sauros/wiki/External-Libraries) can be done using the `use` command. This will make sauros search the `SAUROS_HOME` area for dynamic libraries to import. Each library imported will be [artificially scoped](https://github.com/bosley/sauros/wiki/Tutorial#naming-conventions) to help ensure uniqueness of variable names.
+Importing [external libraries](https://github.com/bosley/sauros/wiki/External-Libraries) can be done using the `use` command. This will make sauros search the `SAUROS_HOME` area for dynamic libraries to import. Each library imported will be [artificially scoped](https://github.com/bosley/sauros/wiki/Tutorial#naming-conventions) to help ensure uniqueness of variable names.
 
 Example:
 ```
