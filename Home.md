@@ -34,7 +34,7 @@ but its not required to use the application.
 
 Installing Sauros will add `libsauros` that can be linked to by any c++ application to easily embed it into an application, and it will install the `sauros` executable so it can be called from anywhere in the system (which can be disabled).
 
-### Building and installing external sauros libraries:
+### Sauros libraries:
 
 Sauros can be linked to external libraries built to extend sauros. To see how they can be installed check out [how to install libraries](https://github.com/bosley/sauros/wiki/External-Libraries#installing)
 
