@@ -183,14 +183,4 @@ A simple way to execute multiple lists is to use `block`. This allows us to make
 
 `at` - Retrieve the cell at a given list's index, returns nil if index is out of range.
 
-## Reflection
-
-A simple way to check the type of a given cell is with the commend `type`. This will return a string cell detailing the type. 
-
-```
-[var x 33]
-[type x]         ; integer
-[type 2.1828]    ; double
-```
-
 
