@@ -30,7 +30,7 @@ Example:
 ```
 ## Modules
 
-Modules are extensions to the language that are compiled in but need to be explicitly included via the `use` command. These modules will built up over time to extend the language. The module list can be found [here]()
+Modules are extensions to the language that are compiled in but need to be explicitly included via the `use` command. These modules will built up over time to extend the language. The module list can be found [here](https://github.com/bosley/sauros/wiki/Modules).
 
 ## Variables
 
