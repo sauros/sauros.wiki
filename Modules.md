@@ -63,6 +63,6 @@ The file system module is the minimum viable implementation of a filesystem inte
 
 `read` - Reads the contents of a file line by line and returns a list of strings with the file data
 
-`write` - Given a file name and any number of non-lambda and non-list items
+`write` - Given a file name some of non-lambda and non-list item
 
 `app` - Append data to a given file after inserting a new line
