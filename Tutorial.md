@@ -19,16 +19,18 @@ Any valid `.sau` file can be imported via the `import` command as such:
 [import "relative/path/to/some.sau"]
 [import "/absolute/path/to/some/other.sau"]
 ```
-## Using Libraries
+## Using External Libraries
 
-Importing [external libraries](https://github.com/bosley/sauros/wiki/External-Libraries) can be done using the `use` command. This will make sauros search the `SAUROS_HOME` area for dynamic libraries to import. Each library imported will be [artificially scoped](https://github.com/bosley/sauros/wiki/Tutorial#naming-conventions) to help ensure uniqueness of variable names.
+Importing [external libraries](https://github.com/bosley/sauros/wiki/External-Libraries) can be done using the `extern` command. This will make sauros search the `SAUROS_HOME` area for dynamic libraries to import. Each library imported will be [artificially scoped](https://github.com/bosley/sauros/wiki/Tutorial#naming-conventions) to help ensure uniqueness of variable names.
 
 Example:
 ```
-[use "io"]
-[var x [io::get_int]]
+[extern "example"]
+[var x [example::get_int]]
 ```
+## Modules
 
+Modules are extensions to the language that are compiled in but need to be explicitly included via the `use` command. These modules will built up over time to extend the language. The module list can be found [here]()
 
 ## Variables
 
@@ -182,5 +184,6 @@ A simple way to execute multiple lists is to use `block`. This allows us to make
 `push` - Add an item to the end of a list
 
 `at` - Retrieve the cell at a given list's index, returns nil if index is out of range.
+
 
 
