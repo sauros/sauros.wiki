@@ -20,6 +20,28 @@
 
 `sourced_string` - Given a `source_string` and `length` will generate a random string
 
+## Example
+
+```
+[use "random"]
+
+[var length [random::uniform_int 10 20]]
+
+[var source_string "This is a source string to pull random data from"]
+
+[putln [random::string length]]
+[putln [random::alpha_string length]]
+[putln [random::sourced_string source_string length]
+```
+
+Possible output:
+
+```
+-Vq_@Fb^(#BB8
+usfpIFkLfJQfa
+hh  gnr dt tu
+```
+
 # Math
 
 ## Constants
