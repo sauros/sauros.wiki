@@ -221,7 +221,23 @@ Will produce the following result:
 42
 Member three called
 ```
+## true/ false/ nil/ is_nill
 
+These items get their own section to clear things up. Each of the items (true, false, nil, is_nill) are built-in `functions` that return the values that are used to represent true, false, and nil, with the last of the `functions` being able to be used to check if a single variable is set to `nil`. 
+
+Example:
+
+```
+
+[var my_item true]  ; This is invalid, and will fail. `var` does not allow non-variable and non-data members to be assignable.
+
+; Instead, the following is what is wanted
+
+[var my_item [true]] ; This calls the true function and returns the underlying representation of true (1)
+
+```
+
+The above example is representative of how `false`, and `nil` should also be used, with `is_nil` being used to see if something was created by the result of the `nil` function.
 
 
 
