@@ -6,6 +6,20 @@
 `get_str`
 `get_double`
 
+# Random
+
+## Functions
+
+`uniform_int` - Generate an integer given `min` and `max` arguments where min < max
+
+`uniform_real` - Generate a real number given `min` and `max` arguments where min < max
+
+`string` - Generate a random ASCII string of a given `length` argument
+
+`alpha_string` - Generate a random ASCII string of a given `length` argument containing only alphanumerics
+
+`sourced_string` - Given a `source_string` and `length` will generate a random string
+
 # Math
 
 ## Constants
