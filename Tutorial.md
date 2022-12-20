@@ -185,5 +185,45 @@ A simple way to execute multiple lists is to use `block`. This allows us to make
 
 `at` - Retrieve the cell at a given list's index, returns nil if index is out of range.
 
+## Box
+
+Boxes can be used similarly to objects in other languages. They are called `box` here as there are some important differences between a classical object, and a sauros `box`. 
+
+A `box` definition describes an environment to be instantiated when an object of said definition is created. This means that member methods (lambda) can be later altered to be a member variable that contains an integer. While this is a distinct difference, a similarity to classes that `box` has is that once defined, no more members may be added. 
+
+### Example:
+
+```
+; Define the box
+[box my_box_b [block
+   [var member_one]  ; Default not set for first two members
+   [var member_two]
+   [var member_three [lambda [] [putln "Member three called"]]]
+]]
+
+; Instantiate the box definition
+[var the_box my_box_b]
+
+; Set the members
+[set the_box.member_one [lambda [a b c] [+ a b c]]]
+[set the_box.member_two 42]
+
+; Display the members
+[putln [the_box.member_one 1 2 3]]
+[putln [the_box.member_two]]
+[the_box.member_three]
+```
+
+Will produce the following result:
+
+```
+6
+42
+Member three called
+```
+
+
+
+
 
 
