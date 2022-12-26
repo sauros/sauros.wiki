@@ -24,7 +24,12 @@ Any valid `.sau` file can be imported via the `import` command as such:
 
 Packages are a way to extend sauros using groups of `.sau` files and/or shared libraries. Check out the [sau packages](https://github.com/bosley/sauros/wiki/Packages) wiki page to see how to make/ install them. 
 
-Using a package can be done with the `use` keyword.
+Using a package can be done with the `use` keyword as so:
+
+```
+[use "random"]
+[putln [random.uniform_int 0 100]]
+```
 
 ## Variables
 
