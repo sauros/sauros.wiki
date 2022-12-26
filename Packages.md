@@ -1,6 +1,6 @@
 # Sauros Packages
 
-Packages are an easy way to extend the reach of Sauros
+Packages are an easy way to extend the reach of Sauros. Installed packages must be located in the `SAUROS_HOME/pkgs/` directory. 
 
 
 ### Layout
@@ -54,7 +54,7 @@ This feature was created to ensure that unique function names could be abstracte
 
 ### Access
 
-When a package is imported, it is done so into a `box` cell. That is, a cell that contains an environment that can be accessed by the `.` operator from an outer environment. This is why in `prompt.sau` under the `io` package we see the use of `io.` in the lambda body - lambdas have their own environment as well so `.` is required to access the `io` environment specifically. 
+When a package is imported, it is done so into a `box` cell ([information on the box cell](https://github.com/bosley/sauros/wiki/Tutorial#box)). That is, a cell that contains an environment that can be accessed by the `.` operator from an outer environment. This is why in `prompt.sau` under the `io` package we see the use of `io.` in the lambda body - lambdas have their own environment as well so `.` is required to access the `io` environment specifically. 
 
 ### Example Usage
 
