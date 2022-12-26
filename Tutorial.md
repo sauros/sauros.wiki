@@ -190,7 +190,7 @@ Boxes can be used similarly to objects in other languages. They are called `box`
 
 A `box` definition describes an environment to be instantiated when an object of said definition is created. This means that member methods (lambda) can be later altered to be a member variable that contains an integer. While this is a distinct difference, a similarity to classes that `box` has is that once defined, no more members may be added. 
 
-### Example:
+Example:
 
 ```
 ; Define the box
