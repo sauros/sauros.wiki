@@ -54,7 +54,7 @@ This feature was created to ensure that unique function names could be abstracte
 
 ### Access
 
-When a package is imported, it is done so into a `box` cell ([information on the box cell](https://github.com/bosley/sauros/wiki/Tutorial#box)). That is, a cell that contains an environment that can be accessed by the `.` operator from an outer environment. This is why in `prompt.sau` under the `io` package we see the use of `io.` in the lambda body - lambdas have their own environment as well so `.` is required to access the `io` environment specifically. 
+When a package is imported, it is done so into an instanced `box` cell ([information on the box cell](https://github.com/bosley/sauros/wiki/Tutorial#box)) with the name of the box instance being that of the package name. That is, a cell that contains an environment that can be accessed by the `.` operator from an outer environment. This is why in `prompt.sau` under the `io` package we see the use of `io.` in the lambda body - lambdas have their own environment as well so `.` is required to access the `io` environment specifically. 
 
 ### Example Usage
 
