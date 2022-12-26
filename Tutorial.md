@@ -19,18 +19,12 @@ Any valid `.sau` file can be imported via the `import` command as such:
 [import "relative/path/to/some.sau"]
 [import "/absolute/path/to/some/other.sau"]
 ```
-## Using External Libraries
 
-Importing [external libraries](https://github.com/bosley/sauros/wiki/External-Libraries) can be done using the `extern` command. This will make sauros search the `SAUROS_HOME` area for dynamic libraries to import. Each library imported will be [artificially scoped](https://github.com/bosley/sauros/wiki/Tutorial#naming-conventions) to help ensure uniqueness of variable names.
+## Packages
 
-Example:
-```
-[extern "example"]
-[var x [example::get_int]]
-```
-## Modules
+Packages are a way to extend sauros using groups of `.sau` files and/or shared libraries. Check out the [sau packages](https://github.com/bosley/sauros/wiki/Packages) wiki page to see how to make/ install them. 
 
-Modules are extensions to the language that are compiled in but need to be explicitly included via the `use` command. These modules will built up over time to extend the language. The module list can be found [here](https://github.com/bosley/sauros/wiki/Modules).
+Using a package can be done with the `use` keyword.
 
 ## Variables
 
@@ -73,7 +67,7 @@ Variables can be made with most characters so some conventions have been made to
 
 Example:
 ```
-[var math::PI 3.14159]
+[var my_imported_thing::A_VAR 45]
 
 [var result [@my_added_function "Hello"]]
 ```
