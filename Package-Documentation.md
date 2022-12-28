@@ -47,16 +47,6 @@ This function is used specifically to format human output to a string
 
 The cell placement marker `%` can be escaped with a `\` to ensure that it is placed into the resulting string and ignored as a placement marker.
 
-
-
-
-
-
-
-
-
-
-
 # io
 
 The io package enables retrieving ints/ reals/ and strings from a user in a way that doesn't permit incorrect data types being brought in via a prompting loop that checks the data until it is valid.
@@ -108,3 +98,47 @@ The io package enables retrieving ints/ reals/ and strings from a user in a way 
 ```
 [var example [io.get_string "please enter a string> "]]
 ```
+# math
+
+The math package offers up multiple functions and constants. For the sake of brevity it will be assumed that the reader knows what the functions do. All except `pow` take a single parameter, with `pow` taking `base` and then `power` as its parameters
+
+## constants
+
+The following constants are placed into the math module, accessible under `math.`
+```
+[var pi "3.14159265359"]
+[var phi "1.61803398875"]
+[var e "2.71828182845"]
+```
+
+## function list
+ - log
+ - log
+ - log2
+ - log10
+ - sin
+ - cos
+ - tan
+ - sinh
+ - cosh
+ - tanh
+ - asin
+ - acos
+ - atan
+ - asinh
+ - acosh
+ - atanh
+ - exp
+ - sqrt
+ - ceil
+ - floor
+ - abs
+ - pow
+
+
+
+
+
+
+
+
