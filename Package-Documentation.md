@@ -99,14 +99,13 @@ The io package enables retrieving ints/ reals/ and strings from a user in a way 
 [var example [io.get_string "please enter a string> "]]
 ```
 
-
 # os
 
 A package that enables the interaction with the host operating system.
 
 ## copy_flags
 
-**description**: A convenience function to create flags for the `copy` function.
+**description**: A convenience function to create flags `box` for the `copy` function.
 
 **parameters**: `recursive` `update_existing` `directories_only`
 
@@ -141,17 +140,87 @@ A package that enables the interaction with the host operating system.
 ```
 
 
+## cwd
+
+**description**: Retrieve the current working directory
+
+**parameters**: none
+
+**example**:
+
+```
+[putln [os.cwd]]
+```
 
 
+## ls
+
+**description**: List everything in a given directory, or directories
+
+**parameters**: `dir`
+
+ - dir: A string, or list of strings to execute the command over
+
+**returns**: A list of lists that each contain the directory the command was issued over, followed by the results pertaining to that directory
+
+**example**:
+
+```
+[os.ls "/tmp"]
+[os.ls [list "/tmp" "/"]]
+```
+
+## mkdir
+
+**description**: Make a directory, or directories
+
+**parameters**: `dir`
+
+ - dir: A string, or list of strings to execute the command over
+
+**returns**: A list of lists that each contain the directory the command was issued over, followed by the results pertaining to that directory
+
+**example**:
+
+```
+[os.mkdir "/tmp/moot"]
+[os.mkdir [list "/tmp/moot" "/home/moot"]]
+```
+
+## delete
+
+**description**: Delete an empty directory
+
+**parameters**: `dir`
+
+ - dir: A string, or list of strings to execute the command over
+
+**returns**: A list of lists that each contain the directory the command was issued over, followed by the results pertaining to that directory
+
+**example**:
+
+```
+[os.delete"/tmp/moot"]
+```
+
+**note**: This function can only delete an empty directory, it will return `0` if it can't delete the target
 
 
+## delete_all
 
+**description**: Delete a directory and everything it contains recursively
 
+**parameters**: `dir`
 
+ - dir: A string, or list of strings to execute the command over
 
+**returns**: A list of lists that each contain the directory the command was issued over, followed by the results pertaining to that directory
 
+**example**:
 
-
+```
+[os.delete_all"/tmp/moot"]
+```
 
 
 
