@@ -98,6 +98,67 @@ The io package enables retrieving ints/ reals/ and strings from a user in a way 
 ```
 [var example [io.get_string "please enter a string> "]]
 ```
+
+
+# os
+
+A package that enables the interaction with the host operating system.
+
+## copy_flags
+
+**description**: A convenience function to create flags for the `copy` function.
+
+**parameters**: `recursive` `update_existing` `directories_only`
+
+ - recursive: Indicate that we want to copy things recursively
+ - update_existing: Indicate that we want to update currently existing data at the destination
+ - directories_only: Indicate that we only want to copy directories
+
+**requirements**: All parameters must be of type `int`
+
+**example**:
+
+```
+[os.copy_flags 1 1 0]
+```
+
+## copy
+
+**description**: Copy something from a source to a destination
+
+**parameters**: `source` `destination` `flags` 
+
+ - source: A string containing the path to the item to be copied
+ - destination: A string containing the path to the destination
+ - flags: A box object containing the three members `recursive`, `update_existing` and `directories_only`
+
+**returns**: A boolean value to indicate success
+
+**example**:
+
+```
+[os.copy source destination [os.copy_flags 1 1 0]]
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 # math
 
 The math package offers up multiple functions and constants. For the sake of brevity it will be assumed that the reader knows what the functions do. All except `pow` take a single parameter, with `pow` taking `base` and then `power` as its parameters
