@@ -2,9 +2,7 @@
 
 The format (fmt) package's purpose is to encode cells into strings, and to ensure that chars in sauros that have a specific purpose are translated properly to be displayed on the screen.
 
-## Functions
-
-### string
+## string
 
 **description**: Encodes special characters into a string (`\n` `\t` `\r` etc)
 
@@ -22,7 +20,7 @@ The format (fmt) package's purpose is to encode cells into strings, and to ensur
 
 This function is used specifically to format human output to a string
 
-### encode
+## encode
 
 **description**: Encodes cells and special characters (as mentioned above) into a string
 
