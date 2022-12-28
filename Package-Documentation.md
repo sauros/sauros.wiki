@@ -325,6 +325,96 @@ A package that enables the interaction with the host operating system.
 
 
 
+
+# random
+
+The random package generates various expressions of randomized data
+
+## string
+
+**description**: Generate a random string
+
+**parameters**: `length`
+
+ - length: The length (integer) of a string to generate
+
+**returns**: A random string of given length
+
+**example**:
+
+```
+[random.string 10]
+```
+
+
+
+## alpha_string
+
+**description**: Generate a random alphanumeric string
+
+**parameters**: `length`
+
+ - length: The length (integer) of a string to generate
+
+**returns**: A random string of given length
+
+**example**:
+
+```
+[random.alpha_string 10]
+```
+
+## sourced_string
+
+**description**: Generate a random string containing data randomly selected from a source string
+
+**parameters**: `source_string ` `length`
+
+ - source_string: A non-empty string of chars that will be used to create a random string
+ - length: The length (integer) of a string to generate
+
+**returns**: A random string of given length
+
+**example**:
+
+```
+[random.sourced_string "Some data that can be randomly selected" 100]
+```
+
+## uniform_int
+
+**description**: Generate a random integer
+
+**parameters**: `min` `max`
+
+ - min: An integer (>= 0) that represents the minimum possible generated number
+ - max: An integer (> min) that represents the maximum possible generated number
+
+**returns**: A random integer
+
+**example**:
+
+```
+[random.uniform_int 0 1000]
+```
+
+## uniform_real
+
+**description**: Generate a random real
+
+**parameters**: `min` `max`
+
+ - min: A real number (>= 0.00) that represents the minimum possible generated number
+ - max: A real number (> min) that represents the maximum possible generated number
+
+**returns**: A random real
+
+**example**:
+
+```
+[random.uniform_real0 1000]
+```
+
 # math
 
 The math package offers up multiple functions and constants. For the sake of brevity it will be assumed that the reader knows what the functions do. All except `pow` take a single parameter, with `pow` taking `base` and then `power` as its parameters
