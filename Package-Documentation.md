@@ -205,7 +205,6 @@ A package that enables the interaction with the host operating system.
 
 **note**: This function can only delete an empty directory, it will return `0` if it can't delete the target
 
-
 ## delete_all
 
 **description**: Delete a directory and everything it contains recursively
@@ -220,6 +219,56 @@ A package that enables the interaction with the host operating system.
 
 ```
 [os.delete_all"/tmp/moot"]
+```
+
+
+## is_file
+
+**description**: Checks if a given string is a file
+
+**parameters**: `path`
+
+ - path: A string indicating the path of something to check if it is a file
+
+**returns**: A boolean representing if the item exists as a file
+
+**example**:
+
+```
+[os.is_file "/tmp/moot.txt"]
+```
+
+## is_dir
+
+**description**: Checks if a given string is a directory
+
+**parameters**: `path`
+
+ - path: A string indicating the path of something to check if it is a directory
+
+**returns**: A boolean representing if the item exists as a directory
+
+**example**:
+
+```
+[os.is_file "/tmp/"]
+```
+
+
+## exists
+
+**description**: Checks if a given string is a file or directory
+
+**parameters**: `path`
+
+ - path: A string indicating the path of something to check if it is a file or directory
+
+**returns**: A boolean representing if the item exists as a file or directory
+
+**example**:
+
+```
+[os.is_file "/tmp/"]
 ```
 
 
