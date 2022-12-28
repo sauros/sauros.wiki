@@ -21,7 +21,7 @@ The format (fmt) package's purpose is to encode cells into strings, and to ensur
 [var real_data 3.14159]
 [var int_data 32]
 [var formatted [fmt.encode "real_data: %, int_data: %" [list real_data int_data]]]
-``
+```
 
 **notes**:
 
