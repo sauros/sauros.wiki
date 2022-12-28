@@ -271,9 +271,57 @@ A package that enables the interaction with the host operating system.
 [os.is_file "/tmp/"]
 ```
 
+## file_append
 
+**description**: Append a string or list of strings to a given file
 
+**parameters**: `file` `data`
 
+ - file: The file to append to
+ - data: The data to append to the file
+
+**returns**: A boolean representing success
+
+**example**:
+
+```
+[os.file_append "/tmp/moot" "Some text"]
+[os.file_append "/tmp/moot" [list "Some text" " and more text"]]
+```
+
+## file_write
+
+**description**: Overwrite a file with a string or list of strings
+
+**parameters**: `file` `data`
+
+ - file: The file to write to
+ - data: The data to write to the file
+
+**returns**: A boolean representing success
+
+**example**:
+
+```
+[os.file_write "/tmp/moot" "Some text"]
+[os.file_write "/tmp/moot" [list "Some text" " and more text"]]
+```
+
+## file_read
+
+**description**: Read an entire file line-by-line into a list of strings
+
+**parameters**: `file`
+
+ - file: The file to read into a list
+
+**returns**: A list of strings containing the lines from the file, or `0` if the file can not be read
+
+**example**:
+
+```
+[os.file_read "/tmp/moot.txt"]
+```
 
 
 
