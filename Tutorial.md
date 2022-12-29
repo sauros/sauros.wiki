@@ -77,6 +77,17 @@ Example:
 [var result [@my_added_function "Hello"]]
 ```
 
+Note:
+
+The Sauros application offers the following embedded cells:
+
+```
+@build - A lambda that give the git hash of the current build
+@version - A lambda that give the current version of sauros
+@args - A list cell that gives a list of stringed arguments that were fed to the application
+```
+
+
 ## Arithmetic
 
 The base arithmetic operations are subtraction, addition, division, multiplication, and modulus. The symbols used to represent these are the standard symbols, but the use of them is what you'd expect out of LISP or any other list processing language.
