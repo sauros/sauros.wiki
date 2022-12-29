@@ -415,7 +415,6 @@ The random package generates various expressions of randomized data
 [random.uniform_real0 1000]
 ```
 
-
 # time
 
 The time library gives the ability to get time stamps (milliseconds) since epoch, calculate their differences, and convert them to UTC time. It also gives the ability to get the current UTC time without stamping.
@@ -426,7 +425,7 @@ The time library gives the ability to get time stamps (milliseconds) since epoch
 
 **parameters**: none
 
-**returns**: integer representing the current unix time
+**returns**: Integer representing the current unix time
 
 **example**:
 
@@ -443,7 +442,7 @@ The time library gives the ability to get time stamps (milliseconds) since epoch
  - start: The start timestamp (milliseconds)
  - end: The end timestamp (milliseconds)
 
-**returns**: difference in seconds unless start >= end, then `0` is returned
+**returns**: Difference in seconds unless start >= end, then `0` is returned
 
 **example**:
 
