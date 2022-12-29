@@ -82,8 +82,8 @@ Note:
 The Sauros application offers the following embedded cells:
 
 ```
-@build - A lambda that give the git hash of the current build
-@version - A lambda that give the current version of sauros
+@build - A string cell of the git hash of the current build
+@version - A string cell of the current version of sauros
 @args - A list cell that gives a list of stringed arguments that were fed to the application (excluding program name)
 @entry_file - A string cell containing the name of the entry file for the program
 ```
