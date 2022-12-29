@@ -415,6 +415,75 @@ The random package generates various expressions of randomized data
 [random.uniform_real0 1000]
 ```
 
+
+# time
+
+The time library gives the ability to get time stamps (milliseconds) since epoch, calculate their differences, and convert them to UTC time. It also gives the ability to get the current UTC time without stamping.
+
+## stamp
+
+**description**: Retrieve the current unix time (milliseconds)
+
+**parameters**: none
+
+**returns**: integer representing the current unix time
+
+**example**:
+
+```
+[var example [time.stamp]]
+```
+
+## diff_sec
+
+**description**: Retrieve the difference between two stamps in terms of seconds
+
+**parameters**: `start` `end`
+
+ - start: The start timestamp (milliseconds)
+ - end: The end timestamp (milliseconds)
+
+**returns**: difference in seconds unless start >= end, then `0` is returned
+
+**example**:
+
+```
+[var start [time.stamp]]
+[var end [time.stamp]]
+[var example [time.diff_sec start end]]
+```
+
+## stamp_to_utc
+
+**description**: Convert a time stamp to UTC time
+
+**parameters**: `stamp`
+
+ - stamp: The timestamp to convert to UTC
+
+**returns**: A string of the current UTC time
+
+**example**:
+
+```
+[var stamp [time.stamp]]
+[var example [time.stamp_to_utc stamp]]
+```
+
+## get_utc
+
+**description**: Retrieve a string of the current UTC time
+
+**parameters**: none
+
+**returns**: A string of the current UTC time
+
+**example**:
+
+```
+[var example [time.get_utc]]
+```
+
 # math
 
 The math package offers up multiple functions and constants. For the sake of brevity it will be assumed that the reader knows what the functions do. All except `pow` take a single parameter, with `pow` taking `base` and then `power` as its parameters
