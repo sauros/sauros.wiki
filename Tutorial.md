@@ -170,6 +170,25 @@ The example here will run forever as `i` is not being increased at all.
 
 ```
 
+Loops can have their processing stopped with the `break` keyword at any time.
+
+## Iterators
+
+Iterating over a list can be done with `iter`. Whenever a list is iterated over.
+
+Example:
+```
+[var my_list [list 1 2 3 4 5 6]]
+
+[iter x my_list [block
+   [set x [+ x 1]]
+]]
+```
+
+In the above example `x` is a temporary variable that will shadow any existing `x` and directly represents an item in `my_list` and modification to the `x` will be directly reflected in `my_list` after the body of the iteration loop is completed. 
+
+Like loops, iters can have their processing stopped with the `break` keyword.
+
 ## Lambdas
 
 A fancy function defined like a variable that takes in two lists after the `lambda` command. The first list being the parameters, the second being the lambda body.
