@@ -315,7 +315,7 @@ A package that enables the interaction with the host operating system.
 
  - file: The file to read into a list
 
-**returns**: A list of strings containing the lines from the file, or `0` if the file can not be read
+**returns**: A list of strings containing the lines from the file, or `nil` if the file can not be read
 
 **example**:
 
