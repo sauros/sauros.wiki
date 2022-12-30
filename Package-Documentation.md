@@ -15,7 +15,7 @@ The format (fmt) package's purpose is to encode cells into strings, and to ensur
 **example**:
 
 ```
-[var example [fmt.encode "\t first line \n second line"]]
+[var example [fmt.string"\t first line \n second line"]]
 ```
 
 **notes**:
