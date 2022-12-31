@@ -88,7 +88,6 @@ The Sauros application offers the following embedded cells:
 @entry_file - A string cell containing the name of the entry file for the program
 ```
 
-
 ## Arithmetic
 
 The base arithmetic operations are subtraction, addition, division, multiplication, and modulus. The symbols used to represent these are the standard symbols, but the use of them is what you'd expect out of LISP or any other list processing language.
@@ -107,6 +106,14 @@ They are defined with `assert`, a string label, and the condition. If the assert
 [assert "My assertion label" 1]
 ```
 
+## Exit
+
+The exit command takes in one parameter and it must resolve to be an integer type. Anywhere an exit command is executed it will cease the program and the process will return the integer given.
+
+```
+[exit 1]
+```
+
 ## Printing
 
 The built-in printing mechanism in sauros is primitive, but useful. Using `put` or `putln` any number of items can be put on the screen via stdout. 
@@ -114,8 +121,6 @@ The built-in printing mechanism in sauros is primitive, but useful. Using `put` 
 ```
 [put my_list 3 432.23 "Some thing"]
 ```
-
-
 
 ## Comparison operators
 
@@ -172,26 +177,14 @@ The example here will run forever as `i` is not being increased at all.
 
 Loops can have their processing stopped with the `break` keyword at any time.
 
-## Iterators
-
-Iterating over a list can be done with `iter`. Whenever a list is iterated over.
-
-Example:
-```
-[var my_list [list 1 2 3 4 5 6]]
-
-[iter x my_list [block
-   [set x [+ x 1]]
-]]
-```
-
 In the above example `x` is a temporary variable that will shadow any existing `x` and directly represents an item in `my_list` and modification to the `x` will be directly reflected in `my_list` after the body of the iteration loop is completed. 
 
 Like loops, iters can have their processing stopped with the `break` keyword.
 
 ## Lambdas
 
-A fancy function defined like a variable that takes in two lists after the `lambda` command. The first list being the parameters, the second being the lambda body.
+Lambda defines a function. The command takes two lists after the `lambda` command. The first list being the parameters, the second being the lambda body.
+Whenever a lambda is executed a new list processor is spawned to execute the lambda body. Whatever the processor 
 
 ```
 [var add_two_integers [lambda [lhs rhs] [+ lhs rhs]]]
@@ -214,6 +207,34 @@ A simple way to execute multiple lists is to use `block`. This allows us to make
 `push` - Add an item to the end of a list
 
 `at` - Retrieve the cell at a given list's index, returns nil if index is out of range.
+
+## Yield
+
+The yield command ceases a processor and immediately returns whatever value is given to the yield. This means that if a `yield` is used in a lambda, the processing of the lambda will cease immediately and return a value. 
+
+Using yield in a global space will cease the program and return the cell to the app executor which will disregard the value. If exiting the program and returning a status integer is desired use the `exit` command.
+
+```
+[var fn [lambda [] [block
+    [var x 3]
+    [yield x]   ; Lambda will cease operation here and yield x giving a value of 3
+    [set x 10]
+    [yield x]   ; This yield will not be reached
+]]]
+```
+
+## Iterators
+
+Iterating over a list can be done with `iter`. Whenever a list is iterated over.
+
+Example:
+```
+[var my_list [list 1 2 3 4 5 6]]
+
+[iter x my_list [block
+   [set x [+ x 1]]
+]]
+```
 
 ## Box
 
