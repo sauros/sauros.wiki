@@ -116,8 +116,16 @@ The try command catches errors thrown when processing a list and has an error oc
 ]]]
 
 ; z now has the value of -1
+```
+
+## Throw
+
+Using throw, a runtime exception can be raised in Sauros. These exceptions can be caught by the above `try`.
 
 ```
+[throw "The message"]
+```
+
 ## Arithmetic
 
 The base arithmetic operations are subtraction, addition, division, multiplication, and modulus. The symbols used to represent these are the standard symbols, but the use of them is what you'd expect out of LISP or any other list processing language.
