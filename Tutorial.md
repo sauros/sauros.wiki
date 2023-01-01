@@ -72,25 +72,6 @@ real
 [var x [as_int "3"]]
 [putln [type x]]
 ```
-### Try
-
-The try command catches errors thrown when processing a list and has an error occur. If no error occurs the value of the first list present as an argument to try is given, if an error occurs a temporary variable `$` is available in the second list present as an argument to try to detail the error. In the event of an error, the result of the second list is given.
-
-```
-[var y [try [+ 1 2 3] [
-   [assert "this assert won't be executed" [== 0 1]]
-]]]
-
-; y now has the value 6
-
-[var z [try [+ "can't add this" 100] [block
-   [putln "The error that happened was: " $] ; The variable $ will not exist outside of the fail condition
-   [-1] ; Telling the fail block to give the value -1
-]]]
-
-; z now has the value of -1
-
-```
 
 ### Naming Conventions
 
@@ -118,6 +99,25 @@ The Sauros application offers the following embedded cells:
 @entry_file - A string cell containing the name of the entry file for the program
 ```
 
+## Try
+
+The try command catches errors thrown when processing a list and has an error occur. If no error occurs the value of the first list present as an argument to try is given, if an error occurs a temporary variable `$` is available in the second list present as an argument to try to detail the error. In the event of an error, the result of the second list is given.
+
+```
+[var y [try [+ 1 2 3] [
+   [assert "this assert won't be executed" [== 0 1]]
+]]]
+
+; y now has the value 6
+
+[var z [try [+ "can't add this" 100] [block
+   [putln "The error that happened was: " $] ; The variable $ will not exist outside of the fail condition
+   [-1] ; Telling the fail block to give the value -1
+]]]
+
+; z now has the value of -1
+
+```
 ## Arithmetic
 
 The base arithmetic operations are subtraction, addition, division, multiplication, and modulus. The symbols used to represent these are the standard symbols, but the use of them is what you'd expect out of LISP or any other list processing language.
