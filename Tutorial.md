@@ -59,7 +59,37 @@ Basic type reflection can be done with the command `type` which will give back a
 > [var x -3.14]
 -3.14 
 > [type x]
-double 
+real
+```
+
+### Type conversion
+
+`as_int` - Attempt to convert a cell to an integer type
+`as_real` - Attempt to convert a cell to a real type
+`as_str` - Attempt to convert a cell to a string
+
+```
+[var x [as_int "3"]]
+[putln [type x]]
+```
+### Try
+
+The try command catches errors thrown when processing a list and has an error occur. If no error occurs the value of the first list present as an argument to try is given, if an error occurs a temporary variable `$` is available in the second list present as an argument to try to detail the error. In the event of an error, the result of the second list is given.
+
+```
+[var y [try [+ 1 2 3] [
+   [assert "this assert won't be executed" [== 0 1]]
+]]]
+
+; y now has the value 6
+
+[var z [try [+ "can't add this" 100] [block
+   [putln "The error that happened was: " $] ; The variable $ will not exist outside of the fail condition
+   [-1] ; Telling the fail block to give the value -1
+]]]
+
+; z now has the value of -1
+
 ```
 
 ### Naming Conventions
