@@ -103,40 +103,21 @@ The io package enables retrieving ints/ reals/ and strings from a user in a way 
 
 A package that enables the interaction with the host operating system.
 
-## copy_flags
-
-**description**: A convenience function to create flags `box` for the `copy` function.
-
-**parameters**: `recursive` `update_existing` `directories_only`
-
- - recursive: Indicate that we want to copy things recursively
- - update_existing: Indicate that we want to update currently existing data at the destination
- - directories_only: Indicate that we only want to copy directories
-
-**requirements**: All parameters must be of type `int`
-
-**example**:
-
-```
-[os.copy_flags 1 1 0]
-```
-
 ## copy
 
 **description**: Copy something from a source to a destination
 
-**parameters**: `source` `destination` `flags` 
+**parameters**: `source` `destination`
 
  - source: A string containing the path to the item to be copied
  - destination: A string containing the path to the destination
- - flags: A box object containing the three members `recursive`, `update_existing` and `directories_only`
 
 **returns**: A boolean value to indicate success
 
 **example**:
 
 ```
-[os.copy source destination [os.copy_flags 1 1 0]]
+[os.copy source destination]
 ```
 
 ## chdir
