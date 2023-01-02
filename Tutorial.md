@@ -135,6 +135,20 @@ The base arithmetic operations are subtraction, addition, division, multiplicati
 [var x [+ 1 [* 10 2]]]
 ```
 
+## Bitwise
+
+`bw_and` 
+
+`bw_or`
+
+`bw_xor`
+
+`bw_not`
+
+`bw_lsh`
+
+`bw_rsh`
+
 ## Assertions
 
 Assertions are implemented to help with testing the development of Sauros, but they can be useful for ensuring conditions are met at run time. 
