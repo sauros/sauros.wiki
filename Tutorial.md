@@ -248,6 +248,8 @@ A simple way to execute multiple lists is to use `block`. This allows us to make
 
 ## List operations
 
+`rev` - Reverse a list
+
 `len` - Retrieve the length of a given list
 
 `front` - Retrieve the first item of a given list
