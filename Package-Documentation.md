@@ -139,6 +139,18 @@ A package that enables the interaction with the host operating system.
 [os.copy source destination [os.copy_flags 1 1 0]]
 ```
 
+## chdir
+
+**description**: Change working directory
+
+**parameters**: Directory to change to
+
+**example**:
+
+```
+[os.chdir "/tmp"]
+```
+
 
 ## cwd
 
