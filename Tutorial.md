@@ -248,6 +248,8 @@ A simple way to execute multiple lists is to use `block`. This allows us to make
 
 ## List operations
 
+`set_at` - Set a specific index of a list directly : ```[set_at idx target_list value]```
+
 `rev` - Reverse a list
 
 `len` - Retrieve the length of a given list
