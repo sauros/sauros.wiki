@@ -47,6 +47,62 @@ This function is used specifically to format human output to a string
 
 The cell placement marker `%` can be escaped with a `\` to ensure that it is placed into the resulting string and ignored as a placement marker.
 
+
+## join
+
+**description**: Takes in a list and makes a string from all of its elements
+
+**parameters**: `source`
+
+ - source: The source list to generate a string with
+
+**returns**: string
+
+**example**:
+
+```
+[var x [fmt.join [list 1 2 3 4 " five " 6 7 8 ]]
+
+; x = "1234 five 678"
+```
+
+## expand
+
+**description**: Split a string into a list of its individual piece strings
+
+**parameters**: `source`
+
+ - source: The source string to generate a list with
+
+**returns**: string
+
+**example**:
+
+```
+[var x [fmt.expand "abcde"]]
+
+; x = [ "a" "b" "c" "d" "e" ]
+```
+
+## split
+
+**description**: Split a string into a list of strings around a delimiter
+
+**parameters**: `source` `delimiter`
+
+ - source: The source string
+ - delimiter: The value to split the string by
+
+**returns**: string
+
+**example**:
+
+```
+[var x [fmt.split "hello, world"]]
+
+; x = [ "hello" " world" ]
+```
+
 # io
 
 The io package enables retrieving ints/ reals/ and strings from a user in a way that doesn't permit incorrect data types being brought in via a prompting loop that checks the data until it is valid.
