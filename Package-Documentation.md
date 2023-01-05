@@ -98,7 +98,7 @@ The cell placement marker `%` can be escaped with a `\` to ensure that it is pla
 **example**:
 
 ```
-[var x [fmt.split "hello, world"]]
+[var x [fmt.split "hello, world" ","]]
 
 ; x = [ "hello" " world" ]
 ```
