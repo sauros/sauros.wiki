@@ -374,6 +374,16 @@ A package that enables the interaction with the host operating system.
 
 
 
+## clear_screen
+
+**description**: Clears the terminal
+
+**example**:
+
+```
+[os.clear_screen]
+```
+
 
 # random
 
