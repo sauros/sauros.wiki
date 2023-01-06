@@ -67,6 +67,7 @@ real
 `as_int` - Attempt to convert a cell to an integer type
 `as_real` - Attempt to convert a cell to a real type
 `as_str` - Attempt to convert a cell to a string
+`as_list` - Attempt to convert a cell to a list
 
 ```
 [var x [as_int "3"]]
