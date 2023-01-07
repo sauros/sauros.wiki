@@ -237,7 +237,10 @@ Like loops, iters can have their processing stopped with the `break` keyword.
 ## Lambdas
 
 Lambda defines a function. The command takes two lists after the `lambda` command. The first list being the parameters, the second being the lambda body.
-Whenever a lambda is executed a new list processor is spawned to execute the lambda body. Whatever the processor 
+
+Lambdas have their own internal environments for variables, but they can access the outer scope as well. This permits variable shadowing and updating variables outside of the lambda. 
+
+However, due to lambdas containing their own environments, all parameters passed into a lambda are done so by copy, not by reference. As of writing this, it is intended to stay this way. This means any modifications performed on parameters will be to the lambda-local copy of the parameters.
 
 ```
 [var add_two_integers [lambda [lhs rhs] [+ lhs rhs]]]
@@ -347,7 +350,45 @@ Example:
 
 The above example is representative of how `false`, and `nil` should also be used, with `is_nil` being used to see if something was created by the result of the `nil` function.
 
+## Concurrency
 
+Sauros has some baked in concurrency functionality!
 
+Using the `async` and `chan` commands it is possible to launch a lambda in an asynchronous manner, and communicate with it in a safe way.
 
+For example code showing how async and chans can work together check out examples/example_code/async
 
+### async
+
+The async keyword is used to define an asynchronous cell. These cells contain features needed to keep track of and interact with the asynchronously called lambda given to them on creation.
+
+Example demonstrating the creation of an async cell:
+
+```
+[async my_handle [some_lambda]]
+```
+
+The parameters to async are the variable name, and the list to execute. Since we want to ensure that the target is not required to be a lambda, the second parameter must be a list. This means that the actual asynchronous execution is that of the execution of a list, not just a function (lambda). - Note: If the list given to the lambda throws the async execution will fail silently.
+
+All async cells contain the following methods you can use to interact it with them :
+
+`wait` - Waits for the termination of the call, returns `1` when completed
+
+`get` - Waits for the termination of the call, and returns the value produced by the given list
+
+### chan
+
+Chan constructs for us a channel cell, that is, a cell that wraps a mutexed queue and permits the safe transmission of data to/from async lists being processed. 
+
+```
+[chan my_channel]
+```
+Channels have the following methods attached to them to interact with them : 
+
+`put` - Pushed a copy of a cell into the queue
+
+`has_data` - Checks if the queue has cells that can be processed
+
+`get` - Retrieve a cell from the queue
+
+`drain` - Retrieve a list of all queued cells (emptying the channel)
