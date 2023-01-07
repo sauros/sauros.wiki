@@ -372,8 +372,6 @@ A package that enables the interaction with the host operating system.
 [os.file_read "/tmp/moot.txt"]
 ```
 
-
-
 ## clear_screen
 
 **description**: Clears the terminal
@@ -384,6 +382,37 @@ A package that enables the interaction with the host operating system.
 [os.clear_screen]
 ```
 
+## get_env
+
+**description**: Get an environment variable
+
+**parameters**: `variable`
+
+ - variable: A string indicating the environment variable to get
+
+**returns**: A string containing the data pulled from the environment unless it does not exist, then an empty string is returned
+
+**example**:
+
+```
+[os.get_env "PATH"]
+```
+
+## sleep_ms
+
+**description**: Sleep for some milliseconds
+
+**parameters**: `time`
+
+ - time: A numerical value indicating how many milliseconds to sleep
+
+**returns**: The integer 1 upon completion
+
+**example**:
+
+```
+[os.sleep_ms 1000]
+```
 
 # random
 
