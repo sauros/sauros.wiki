@@ -376,6 +376,20 @@ All async cells contain the following methods you can use to interact it with th
 
 `get` - Waits for the termination of the call, and returns the value produced by the given list
 
+### thread
+
+Similar to async in construction, but it starts up a thread. 
+
+All thread cells have the following methods:
+
+`is_joinable` Returns a boolean indicating if join can be ran on the target thread
+
+`join` Returns true once the thread joins (may block if thread isn't complete)
+
+`detach` Detach the thread
+
+`get_id` Retrieve the thread id
+
 ### chan
 
 Chan constructs for us a channel cell, that is, a cell that wraps a mutexed queue and permits the safe transmission of data to/from async lists being processed. 
@@ -392,3 +406,13 @@ Channels have the following methods attached to them to interact with them :
 `get` - Retrieve a cell from the queue
 
 `drain` - Retrieve a list of all queued cells (emptying the channel)
+
+### ref
+
+A ref cell is a thread-safe reference cell that can be passed around to lambdas and threads/ async cells and used as a reference, that meaning, the caller and callee can update the value.
+
+Methods on a ref cell:
+
+`put` Put a value into the ref cell
+
+`get` Retrieve the value of the ref cell
