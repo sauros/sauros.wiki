@@ -204,7 +204,7 @@ Along with not, there also exists `and` which checks to see if two conditionals 
 
 ## Loops
 
-Loops take the form [loop <pre condition> <condition> <post condition> <body]
+Loops take the form [loop (pre condition) (condition) (post condition) (body)]
 
 **Explicit post condition**
 ```
