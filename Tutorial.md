@@ -213,6 +213,8 @@ Loops take the form [loop <pre condition> <condition> <post condition> <body]
 
 Loops can have their processing stopped with the `break` keyword at any time.
 
+If the pre or post condition should be excluded an empty list such as `[]` may be used.
+
 ## Lambdas
 
 Lambda defines a function. The command takes two lists after the `lambda` command. The first list being the parameters, the second being the lambda body.
