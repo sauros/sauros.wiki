@@ -204,35 +204,14 @@ Along with not, there also exists `and` which checks to see if two conditionals 
 
 ## Loops
 
-There are two variants of loops; one that has an explicit post condition, and another with no post condition.
+Loops take the form [loop <pre condition> <condition> <post condition> <body]
 
 **Explicit post condition**
 ```
-
-[var i 0]
-[loop [< i 10] [set i [+ 1 i]]
-  [put i]
-]
-
-```
-
-**No post condition**
-
-The example here will run forever as `i` is not being increased at all. 
-```
-
-[var i 0]
-[loop [< i 10]
-  [put i]
-]
-
+[loop [var i 0] [< i 10] [set i [+ 1 i]] [put i]]
 ```
 
 Loops can have their processing stopped with the `break` keyword at any time.
-
-In the above example `x` is a temporary variable that will shadow any existing `x` and directly represents an item in `my_list` and modification to the `x` will be directly reflected in `my_list` after the body of the iteration loop is completed. 
-
-Like loops, iters can have their processing stopped with the `break` keyword.
 
 ## Lambdas
 
@@ -295,6 +274,10 @@ Example:
    [set x [+ x 1]]
 ]]
 ```
+
+In the above example `x` is a temporary variable that will shadow any existing `x` and directly represents an item in `my_list` and modification to the `x` will be directly reflected in `my_list` after the body of the iteration loop is completed. 
+
+Like loops, iters can have their processing stopped with the `break` keyword.
 
 ## Box
 
