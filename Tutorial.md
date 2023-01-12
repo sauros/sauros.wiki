@@ -436,6 +436,7 @@ Methods on a ref cell:
 
     ; Also note: lambda parameters are copied by value, so changing them
     ; within the function will not modify them externally
+    ; - With the exception of "ref" cells 
     [set x 100]
     [putln "copied parameter (x) set to: " x]
 ]]]
