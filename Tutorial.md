@@ -98,7 +98,7 @@ The Sauros application offers the following embedded cells:
 @version - A string cell of the current version of sauros
 @args - A list cell that gives a list of stringed arguments that were fed to the application (excluding program name)
 @entry_file - A string cell containing the name of the entry file for the program
-@piped - A list cell containing any information that was given to the application via a pip `cat file.txt | sauros file_handler.sau`
+@piped - A list cell containing any information that was given to the application via a pipe `cat file.txt | sauros file_handler.sau`
 ```
 
 ## Try
