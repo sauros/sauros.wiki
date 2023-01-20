@@ -71,6 +71,11 @@ All variables accessible via `signal`
 [signal.set_handler signal.int sig_handler]
 ```
 
+### Operation Notes
+
+If an exception is thrown within the signal handler lambda that is given, the signal package will display the error and kill program execution.
+
+
 # fmt
 
 The format (fmt) package's purpose is to encode cells into strings, and to ensure that chars in sauros that have a specific purpose are translated properly to be displayed on the screen.
