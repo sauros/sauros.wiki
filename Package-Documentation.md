@@ -2,7 +2,7 @@
 
 Handle signals 
 
-## Variables set
+## variables
 
 ```
 [var hup 1]     ; Hangup
@@ -15,7 +15,7 @@ Handle signals
 
 All variables accessible via `signal`
 
-### Example
+**example**:
 
 ```
 [putln [signal.abrt]]
