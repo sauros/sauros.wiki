@@ -1,6 +1,6 @@
 # signal
 
-Handle signals 
+Intercepts system signals and pipes them to specified lambdas 
 
 ## variables
 
