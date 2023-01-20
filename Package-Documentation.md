@@ -2,7 +2,7 @@
 
 Intercepts system signals and pipes them to specified lambdas 
 
-### operational Notes
+**operational notes**
 
 If an exception is thrown within the signal handler lambda that is given, the signal package will display the error and kill program execution.
 
