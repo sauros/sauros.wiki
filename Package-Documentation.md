@@ -2,6 +2,10 @@
 
 Intercepts system signals and pipes them to specified lambdas 
 
+### operational Notes
+
+If an exception is thrown within the signal handler lambda that is given, the signal package will display the error and kill program execution.
+
 ## variables
 
 ```
@@ -70,11 +74,6 @@ All variables accessible via `signal`
 ; Handle the interrupt signal
 [signal.set_handler signal.int sig_handler]
 ```
-
-### operational Notes
-
-If an exception is thrown within the signal handler lambda that is given, the signal package will display the error and kill program execution.
-
 
 # fmt
 
