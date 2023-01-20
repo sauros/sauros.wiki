@@ -1,3 +1,76 @@
+# signal
+
+Handle signals 
+
+## Variables set
+
+```
+[var hup 1]     ; Hangup
+[var int 2]     ; Interrupt process
+[var quit 3]    ; Quit process
+[var ill 4]     ; Illegal instruction
+[var trap 5]    ; Trace trap
+[var abrt 6]    ; Abort
+```
+
+All variables accessible via `signal`
+
+### Example
+
+```
+[putln [signal.abrt]]
+```
+
+## set_handler_all
+
+**description**: Set the handler for all signals to a lambda function
+
+**parameters**: `target_fn`
+
+ - target_fn : A lambda that receives an integer that will be called when a signal is intercepted
+
+**returns**: True upon setting handler
+
+**example**:
+
+```
+[use "signal"]
+[var sig_handler [lambda [sig] [block
+    [putln ""]
+    [putln "Received signal: " sig]
+    [exit 0]
+]]]
+[signal.set_handler_all sig_handler]
+```
+
+## set_handler
+
+**description**: Set the handler for a signal to a lambda function
+
+**parameters**: `sig_num`
+
+**parameters**: `target_fn`
+
+ - sig_num : The specific signal number to handle 
+
+ - target_fn : A lambda that receives an integer that will be called when a signal is intercepted
+
+**returns**: True upon setting handler
+
+**example**:
+
+```
+[use "signal"]
+[var sig_handler [lambda [sig] [block
+    [putln ""]
+    [putln "Received signal: " sig]
+    [exit 0]
+]]]
+
+; Handle the interrupt signal
+[signal.set_handler signal.int sig_handler]
+```
+
 # fmt
 
 The format (fmt) package's purpose is to encode cells into strings, and to ensure that chars in sauros that have a specific purpose are translated properly to be displayed on the screen.
