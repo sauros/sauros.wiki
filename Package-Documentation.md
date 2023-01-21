@@ -75,6 +75,95 @@ All variables accessible via `signal`
 [signal.set_handler signal.int sig_handler]
 ```
 
+
+# file_io
+A file i/o package that makes file operations simple
+
+## get_handle
+
+**description**: Generate a file handle for a given file
+
+**parameters**: `file_name` 
+
+ - file_name: A string containing the path to a file to get a handle of
+
+**returns**: A box object containing methods to interact with the file
+
+**example**:
+
+```
+[var handle [file_io.get_handle "/tmp/test.data"]]
+```
+
+### .open
+
+**description**: Open the file
+
+**parameters**: None
+
+**returns**: `true` if success, throws otherwise 
+
+
+### .close
+
+**description**: Close the file
+
+**parameters**: None
+
+**returns**: `true`
+
+
+### .seek
+
+**description**: Seek to a location in the file
+
+**parameters**: Integer index of location to jump to in the file
+
+**returns**: True if seek success, false otherwise
+
+
+### .get_pos
+
+**description**: Retrieve the current location in the file
+
+**parameters**: None
+
+**returns**: `nil` if the file isn't opened, integer containing the position otherwise
+
+
+### .get_size
+
+**description**: Retrieve the current size of the file in bytes
+
+**parameters**: None
+
+**returns**: `nil` if the file isn't opened, integer containing the size otherwise
+
+### .get_n
+
+**description**: Retrieve `n` bytes from the file at the current location
+
+**parameters**: Integer representing `n` number of bytes to read
+
+**returns**: `nil` if the file isn't opened, string with bytes up-to `n`
+
+### .get_line
+
+**description**: Read file data until the end of the current line
+
+**parameters**: None
+
+**returns**: A string containing read data
+
+### .write_string
+
+**description**: Write a string to the file at the current location
+
+**parameters**: The string to write to file
+
+**returns**: `nil` if the file isn't opened, `true` otherwise
+
+
 # fmt
 
 The format (fmt) package's purpose is to encode cells into strings, and to ensure that chars in sauros that have a specific purpose are translated properly to be displayed on the screen.
