@@ -222,7 +222,7 @@ Lambda defines a function. The command takes two lists after the `lambda` comman
 
 Lambdas have their own internal environments for variables, but they can access the scope that they were called from as well. This permits variable shadowing and updating variables outside of the lambda. It is important to note again that the lambda captures the environment that they are `called` from not the environment that they are `defined` in. This means that lambdas in boxes can not update other box members without an external reference cell to the specific box instantiation. 
 
-However, due to lambdas containing their own environments, all parameters passed into a lambda are done so by copy, not by reference. As of writing this, it is intended to stay this way. This means any modifications performed on parameters will be to the lambda-local copy of the parameters. The only notable exception to this is `reference cells` which contain an internal reference that can be modified within a lambda.
+Due to lambdas containing their own environments, all parameters passed into a lambda are done so by copy, not by reference. As of writing this, it is intended to stay this way. This means any modifications performed on parameters will be to the lambda-local copy of the parameters. The only notable exception to this is `reference cells` which contain an internal reference that can be modified within a lambda.
 
 ```
 [var add_two_integers [lambda [lhs rhs] [+ lhs rhs]]]
