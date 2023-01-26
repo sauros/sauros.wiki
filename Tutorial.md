@@ -292,14 +292,11 @@ Example:
 
 ```
 ; Define the box
-[box my_box_b [block
+[var the_box [ [block
    [var member_one]  ; Default not set for first two members
    [var member_two]
    [var member_three [lambda [] [putln "Member three called"]]]
-]]
-
-; Instantiate the box definition
-[var the_box my_box_b]
+]]]
 
 ; Set the members
 [set the_box.member_one [lambda [a b c] [+ a b c]]]
