@@ -351,7 +351,7 @@ The async keyword is used to define an asynchronous cell. These cells contain fe
 Example demonstrating the creation of an async cell:
 
 ```
-[async my_handle [some_lambda]]
+[var my_handle [async [some_lambda]]]
 ```
 
 The parameters to async are the variable name, and the list to execute. Since we want to ensure that the target is not required to be a lambda, the second parameter must be a list. This means that the actual asynchronous execution is that of the execution of a list, not just a function (lambda). - Note: If the list given to the lambda throws the async execution will fail silently.
@@ -381,8 +381,12 @@ All thread cells have the following methods:
 Chan constructs for us a channel cell, that is, a cell that wraps a mutexed queue and permits the safe transmission of data to/from async lists being processed. 
 
 ```
-[chan my_channel]
+
+; Remember that while chan takes no params it isn't syntactically correct to not-include the surrounding `[]`
+
+[var my_channel [chan]]
 ```
+
 Channels have the following methods attached to them to interact with them : 
 
 `put` - Pushed a copy of a cell into the queue
