@@ -407,6 +407,20 @@ Methods on a ref cell:
 
 `get` Retrieve the value of the ref cell
 
+
+```
+[var x [lambda [ref_item] [block
+    [ref_item.put 3]
+]]]
+
+[var my_ref [ref 10]]
+
+[x my_ref]
+
+; Will display 3
+[putln [my_ref.get]]
+```
+
 ## A note on scopes
 
 ```
