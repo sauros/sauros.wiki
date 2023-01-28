@@ -1,3 +1,12 @@
+# Packages
+
+Sauros packages are groups of sauros code and optionally, shared libs, that can be imported into sauros to add functionality. 
+
+Packages are installed to the `SAUROS_HOME` environment variable, but they can also be imported if they are in the same directory as the sauros application.
+
+The packages documented here are the "sauros core packages" that are maintained to ensure compatibility with sauros as it grow/ evolves.
+
+
 # signal
 
 Intercepts system signals and pipes them to specified lambdas 
