@@ -475,7 +475,7 @@ A package that enables the interaction with the host operating system.
 **example**:
 
 ```
-[os.is_file "/tmp/"]
+[os.is_dir "/tmp/"]
 ```
 
 
