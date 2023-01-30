@@ -67,3 +67,7 @@ When a package is imported, it is done so into an instanced `box` cell ([informa
 
 [putln "Random number: " [random.uniform_int min max]]
 ```
+
+# Package auto creation
+
+using the command `sauros --new-cpp-package <name>` a new, stubbed out C++ style package will be created, and using `sauros --new-package <name>` a new, stubbed out sauros-only package will be created.
