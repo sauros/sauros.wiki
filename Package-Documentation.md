@@ -626,6 +626,22 @@ A package that enables the interaction with the host operating system.
 
 
 
+## path_get_abs
+
+**description**: Retrieve the absolute path of a given dir
+
+**parameters**: `path`
+
+ - path: A string that represents a system path
+
+**returns**: Full path of dir or file
+
+**example**:
+
+```
+[os.path_get_abs "./"]
+```
+
 
 
 
