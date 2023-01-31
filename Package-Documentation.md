@@ -589,6 +589,47 @@ A package that enables the interaction with the host operating system.
 [os.sleep_ms 1000]
 ```
 
+## path_join
+
+**description**: Concatenate two strings that represent filesystem paths in a platform agnostic way
+
+**parameters**: `lhs` `rhs`
+
+ - lhs: A string that represents part of the path
+ - rhs: Another string that represents part of a path
+
+**returns**: Concatenated path string 
+
+**example**:
+
+```
+[os.path_join "/tmp" "some_file.txt"]
+```
+
+## path_get_filename
+
+**description**: Retrieve the last item at the end of a filesystem path
+
+**parameters**: `path`
+
+ - path: A string that represents a system path
+
+**returns**: Last item in filesystem path
+
+**example**:
+
+```
+[os.path_get_filename "/tmp/moot.txt"]
+
+>>> moot.txt
+```
+
+
+
+
+
+
+
 # random
 
 The random package generates various expressions of randomized data
